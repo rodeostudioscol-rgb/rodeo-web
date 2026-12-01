@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RODEO — Memoria que se viste</title>
+<meta name="description" content="RODEO: High-End Streetwear colombiano. Prendas que visten la memoria y los tejidos de Colombia. Descubre el nuevo drop y la historia detrás.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0D0D">
+
+<!-- Open Graph / Twitter (vista previa al compartir) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RODEO">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="RODEO — Memoria que se viste">
+<meta property="og:description" content="High-End Streetwear colombiano. Prendas que visten la memoria y los tejidos de Colombia.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- PENDIENTE (requieren tu dominio real; descomenta y completa):
+<link rel="canonical" href="https://TU-DOMINIO.com/">
+<meta property="og:url" content="https://TU-DOMINIO.com/">
+<meta property="og:image" content="https://TU-DOMINIO.com/og-rodeo-1200x630.jpg">
+<meta property="og:image:alt" content="Descripción de la imagen">
+<link rel="icon" href="/favicon.ico" sizes="any">
+-->
+<!-- Recomendado como CABECERA HTTP (Content-Security-Policy) en el servidor. Probada con este sitio tal cual está hoy
+(sin estilos ni scripts en línea, por eso no necesita 'unsafe-inline'):
+default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com;
+font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+(al conectar formularios o analítica habrá que añadir sus dominios en connect-src / form-action). -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500&display=swap">
+<script src="assets/js/js-flag.js"></script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#inicio">Saltar al contenido</a>
+
+<!-- NAVEGACIÓN -->
+<header class="nav">
+  <a class="logo" href="#inicio"><span class="icon-rodeo logo-mark" aria-hidden="true"></span>RODEO</a>
+  <nav id="mainNav" aria-label="Principal">
+    <a href="#drops">Nuevo drop</a>
+    <a href="#archivo">El archivo</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="nav-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menú"><span class="bars" aria-hidden="true"></span></button>
+</header>
+
+<main id="inicio" tabindex="-1">
+  <!-- 1. HERO -->
+  <section class="hero">
+      <h1 class="sr-only">RODEO — Memoria que se viste. High-End Streetwear colombiano</h1>
+      <!-- Banner principal: foto de campaña + botón de compra (reemplazar href por la URL real de la tienda) -->
+      <div class="photo hero-banner">
+        <img src="assets/img/hero-banner.jpg" width="1584" height="672" alt="Dos jóvenes con camisetas Rodeo frente al mural RODEO en una calle empedrada del centro de Bogotá" fetchpriority="high" decoding="async">
+        <a class="btn" href="#drops">Comprar</a>
+      </div>
+  </section>
+
+  <!-- 2. NUEVO DROP: cuadrícula de productos -->
+  <section class="alt" id="drops">
+    <div class="wrap">
+      <div class="drops-head">
+        <h2 class="reveal">Nuevo drop</h2>
+        <a class="btn ghost reveal" href="#contacto">Ver todo</a>
+      </div>
+      <!-- Reemplazar nombre y precio de cada pieza por los reales -->
+      <div class="products">
+        <a class="product reveal" href="#contacto" role="button" aria-haspopup="dialog">
+          <div class="photo img-g2" role="img" aria-label="Nuevo: Camiseta oversize con retrato halftone de Jaime Garzón"><span class="tag-new" aria-hidden="true">Nuevo</span></div>
+          <div class="info"><span class="name">Camiseta · Jaime Garzón</span><span class="price">$79.900</span></div>
+        </a>
+        <a class="product reveal" href="#contacto" role="button" aria-haspopup="dialog">
+          <div class="photo img-g3" role="img" aria-label="Nuevo: Camiseta con ilustración de un pato con corbata"><span class="tag-new" aria-hidden="true">Nuevo</span></div>
+          <div class="info"><span class="name">Camiseta · Ilustración</span><span class="price">$79.900</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EL ARCHIVO -->
+  <section id="archivo">
+    <div class="wrap">
+      <span class="eyebrow reveal">Archivo // Drop 01</span>
+      <h2 class="reveal">La historia detrás del drop.</h2>
+      <p class="lead reveal">Cada entrega nace de un hecho, un lugar o un modo de hablar que define quiénes somos.</p>
+      <!-- Cinta en movimiento (solo móvil): repite el lema de la marca -->
+      <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Raíces</span><span>Memoria</span><span>Cultura</span><span>Raíces</span><span>Memoria</span><span>Cultura</span><span>Raíces</span><span>Memoria</span><span>Cultura</span><span>Raíces</span><span>Memoria</span><span>Cultura</span></div></div>
+      <div class="story">
+        <div class="card reveal">
+          <span class="ficha">01 // Concepto</span>
+          <h3>El concepto</h3>
+          <!-- Ejemplo editable: reemplazar por la crónica real del drop -->
+          <p>Este drop vuelve al Bogotazo, el 9 de abril de 1948, cuando el asesinato de Jorge Eliécer Gaitán incendió el centro de Bogotá y partió la historia en dos.</p>
+          <p>No lo contamos como nostalgia, sino como archivo: el ruido y la rabia de aquella tarde convertidos en estampados, cortes y siluetas.</p>
+        </div>
+        <div class="card reveal">
+          <span class="ficha">02 // Textil</span>
+          <h3>El elemento textil</h3>
+          <p>Reinterpretamos la ruana, el huipil y los tejidos Wayúu y Guandule en volúmenes oversize, con técnica artesanal y acabados de lujo independiente.</p>
+          <p>La tradición no se guarda en una vitrina: se viste en la calle.</p>
+        </div>
+      </div>
+      <!-- Indicadores de las tarjetas deslizables (solo móvil) -->
+      <div class="story-dots">
+        <button type="button" aria-label="Ver tarjeta 1: El concepto" aria-current="true"></button>
+        <button type="button" aria-label="Ver tarjeta 2: El elemento textil"></button>
+      </div>
+      <!-- Ícono de la colección -->
+      <div class="card icon-card reveal">
+        <div>
+          <span class="eyebrow">Íconos</span>
+          <h3>Jaime Garzón</h3>
+          <!-- Cita destacada tomada de la referencia de diseño. VERIFICAR que sea textual de Garzón (con su fuente) antes de publicar; si no, borrar esta línea -->
+          <p class="pull">“¡La vida es una comedia dramática, y yo soy un comediante!”</p>
+          <p>Jaime Garzón es un ícono fundamental de Colombia porque utilizó el humor, la crítica y la creatividad para cuestionar los problemas sociales y políticos del país. A través de sus personajes y mensajes, logró conectar con millones de personas, promoviendo la reflexión, el diálogo y la búsqueda de una sociedad más justa.</p>
+          <p>En Rodeo, representamos su legado en una prenda como símbolo de libertad de expresión, pensamiento crítico y la capacidad de transformar la realidad mediante las ideas y la cultura.</p>
+        </div>
+        <div class="img-jaime icon-art" role="img" aria-label="Jaime Garzón envuelto en la bandera de Colombia"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MANIFIESTO -->
+  <section class="manifest" id="manifiesto">
+    <div class="wrap">
+      <h2 class="reveal">No hacemos ropa, creamos acontecimientos.</h2>
+      <p class="reveal">En un país estampado de color y memoria, el minimalismo es una contradicción. Rodeo nace para contar historias que nos unen, habitando las calles entre el High-End Streetwear y la herencia textil colombiana. Cada prenda es un acto de resistencia visual que transforma la esencia de la ciudad y nuestros relatos colectivos en una narrativa que se viste.</p>
+      <a class="btn ghost reveal" href="#contacto">Conocer el manifiesto</a>
+    </div>
+  </section>
+
+  <!-- 4.5 LOOKBOOK: carrusel de imágenes (flechas, teclado y scroll táctil) -->
+  <section class="alt lookbook" id="lookbook">
+    <div class="wrap">
+      <div class="drops-head">
+        <div>
+          <span class="eyebrow reveal">Lookbook</span>
+          <h2 class="reveal">Así se viste el drop.</h2>
+        </div>
+        <div class="look-nav reveal">
+          <span class="look-count" id="lookCount">01 / 06</span>
+          <div class="arrows">
+            <button id="lookPrev" type="button" aria-label="Foto anterior" aria-disabled="true">←</button>
+            <button id="lookNext" type="button" aria-label="Foto siguiente">→</button>
+          </div>
+        </div>
+      </div>
+      <!-- Cada foto es un <img> en assets/img/: para añadir otra, copiar un <figure class="look"> (el contador y las flechas se ajustan solos) -->
+      <div class="carousel reveal" id="lookTrack" role="region" aria-label="Galería del lookbook" tabindex="0">
+        <figure class="look">
+          <div class="photo"><img src="assets/img/look-01.webp" width="720" height="960" alt="Dos jóvenes frente a un muro de ladrillo blanco: ella con la camiseta de la ilustración del pato con corbata y él en cuclillas con la camiseta oversize de Jaime Garzón" loading="lazy" decoding="async"></div>
+          <figcaption><span class="name">Camisetas · Ilustración y Jaime Garzón</span><span class="meta">Muro blanco</span></figcaption>
+        </figure>
+        <figure class="look">
+          <div class="photo"><img src="assets/img/look-02.webp" width="720" height="960" alt="Pareja sentada en los escalones de una puerta colonial de madera con tachuelas doradas, con las camisetas del pato y de Jaime Garzón" loading="lazy" decoding="async"></div>
+          <figcaption><span class="name">Camisetas · Ilustración y Jaime Garzón</span><span class="meta">Puerta colonial</span></figcaption>
+        </figure>
+        <figure class="look">
+          <div class="photo"><img src="assets/img/look-03.webp" width="720" height="960" alt="Joven de pie frente a un muro de ladrillo blanco con la camiseta oversize del retrato de Jaime Garzón y jeans grises" loading="lazy" decoding="async"></div>
+          <figcaption><span class="name">Camiseta · Jaime Garzón</span><span class="meta">Muro blanco</span></figcaption>
+        </figure>
+        <figure class="look">
+          <div class="photo"><img src="assets/img/look-04.webp" width="720" height="960" alt="Joven frente a un mural amarillo de Jaime Garzón con la camiseta oversize del retrato de Jaime Garzón y jeans grises" loading="lazy" decoding="async"></div>
+          <figcaption><span class="name">Camiseta · Jaime Garzón</span><span class="meta">Mural</span></figcaption>
+        </figure>
+        <figure class="look">
+          <div class="photo"><img src="assets/img/look-05.webp" width="720" height="960" alt="Joven frente a un mural de Jaime Garzón con la camiseta de la ilustración del pato con corbata y jeans azules" loading="lazy" decoding="async"></div>
+          <figcaption><span class="name">Camiseta · Ilustración</span><span class="meta">Mural</span></figcaption>
+        </figure>
+        <figure class="look">
+          <div class="photo"><img src="assets/img/look-06.webp" width="720" height="960" alt="Joven con gafas de sol junto a una reja de hierro en un jardín con una estatua, con la camiseta del pato con corbata" loading="lazy" decoding="async"></div>
+          <figcaption><span class="name">Camiseta · Ilustración</span><span class="meta">Jardín</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="contacto">
+    <div class="wrap">
+      <span class="eyebrow reveal">Apertura de archivo</span>
+      <h2 class="reveal">Contacto &amp; colaboraciones.</h2>
+      <div class="forms">
+        <!-- Únete a la tribu (sin formulario: solo el botón) -->
+        <div class="card reveal">
+          <h3>Únete a la tribu</h3>
+          <p>Sé el primero en acceder a la historia del próximo drop antes de que se agote.</p>
+          <!-- Reemplazar href por la URL real del acceso VIP (lista de espera, WhatsApp, etc.) -->
+          <a class="btn" href="#contacto">Quiero acceso VIP</a>
+        </div>
+        <!-- Atención / colaboraciones -->
+        <div class="card reveal">
+          <h3>Atención &amp; colaboraciones</h3>
+          <p>Proyectos artísticos, prensa, activaciones o dudas con tu compra.</p>
+          <form id="contact" novalidate>
+            <label for="c-n">Nombre</label>
+            <input id="c-n" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+            <label for="c-e">Email</label>
+            <input id="c-e" name="email" type="email" autocomplete="email" maxlength="120" required>
+            <label for="c-t">Motivo</label>
+            <select id="c-t" name="motivo"><option>Proyecto artístico</option><option>Prensa</option><option>Activación / pop-up</option><option>Compras y envíos</option></select>
+            <label for="c-m">Mensaje</label>
+            <textarea id="c-m" name="mensaje" rows="4" maxlength="1500" required></textarea>
+            <button class="btn" type="submit">Enviar mensaje</button>
+            <div class="msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7. FOOTER -->
+<footer>
+  <div class="slogan">“Raíces, Memoria y cultura”</div>
+  <ul>
+    <li><a href="#drops">Drops</a></li><li><a href="#archivo">Archivo</a></li><li><a href="#manifiesto">Manifiesto</a></li>
+    <li><a href="#contacto">Activaciones &amp; Pop-ups</a></li><li><a href="#contacto">FAQ &amp; Guía de tallas</a></li>
+  </ul>
+  <ul class="social">
+    <li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Spotify</a></li>
+  </ul>
+  <small>© Rodeo — Hecho en Colombia.</small>
+</footer>
+
+<!-- TARJETA DE PRODUCTO: foto, precio, tallas y botón de compra (los datos de nombre, foto y precio se toman de la prenda pulsada) -->
+<dialog class="product-card" id="productDialog" aria-labelledby="pdTitle">
+  <div class="pd-body">
+    <button class="pd-close" id="pdClose" type="button" aria-label="Cerrar">×</button>
+    <div class="photo pd-photo" id="pdPhoto" role="img" aria-label="Foto del producto"></div>
+    <div class="pd-info">
+      <h3 class="pd-name" id="pdTitle">Producto</h3>
+      <span class="pd-price" id="pdPrice"></span>
+      <fieldset class="sizes">
+        <legend>Talla</legend>
+        <div class="opts">
+          <label><input class="sr-only" type="radio" name="talla" value="S"><span>S</span></label>
+          <label><input class="sr-only" type="radio" name="talla" value="M"><span>M</span></label>
+          <label><input class="sr-only" type="radio" name="talla" value="L"><span>L</span></label>
+          <label><input class="sr-only" type="radio" name="talla" value="XL"><span>XL</span></label>
+        </div>
+      </fieldset>
+      <!-- Reemplazar href por la URL real de compra (si es externa: target="_blank" rel="noopener noreferrer") -->
+      <a class="btn pd-buy" id="pdBuy" href="#contacto">Comprar</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

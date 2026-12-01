@@ -1,0 +1,290 @@
+/* ========== 1. TOKENS ==========
+   Interfaz neutra (negro, grises, blanco). El color de la marca vive solo en las fotografías
+   (aquí representadas por placeholders con la paleta Rodeo). */
+:root {
+  --red: #BF2C38; --mint: #9BBFB2; --yellow: #F2D95C; --grey: #D9D9D9; --black: #0D0D0D;
+  --bg: #0D0D0D; --bg2: #161617; --card: #1d1d1f; --fg: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.1);
+  --btn-bg: #f5f5f7; --btn-fg: #0D0D0D;
+  --font-display: "Monument Extended", "Unbounded", "Inter", sans-serif;
+  --font: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --r-card: 28px; --r-btn: 14px; --space: clamp(80px, 10vw, 120px);
+  --nav-h: calc(76px + env(safe-area-inset-top, 0px)); /* alto de la barra negra fija */
+  --field-line: rgba(255,255,255,.5); /* borde de campos de formulario con contraste suficiente (WCAG 1.4.11) */
+  color-scheme: dark;
+}
+/* ========== 2. BASE ========== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-weight: 400; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+main:focus { outline: none; }
+section { padding: var(--space) 1.5rem; }
+.alt { background: var(--bg2); }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { margin: 0; }
+h2 { margin-bottom: 1.2rem; }
+h3 { font-size: 1.4rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.08; margin-bottom: .6rem; }
+.eyebrow { font-size: .85rem; font-weight: 500; color: var(--muted); letter-spacing: .02em; margin-bottom: .8rem; display: block; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--muted); max-width: 640px; line-height: 1.5; }
+
+/* Botones: píldora de vidrio translúcido con texto blanco en negrita */
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 1rem var(--font); text-decoration: none; padding: .95rem 1.8rem; border: 1px solid rgba(255,255,255,.28); border-radius: 980px; background: rgba(255,255,255,.16); color: #fff; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s, border-color .35s; }
+.btn:hover { transform: scale(1.04); background: rgba(255,255,255,.26); border-color: rgba(255,255,255,.4); }
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: rgba(255,255,255,.06); }
+.btn.ghost:hover { background: rgba(255,255,255,.18); }
+
+/* ========== 3. NAVEGACIÓN (barra negra sólida y fija, sin vidrio) ========== */
+header.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: var(--nav-h); padding: env(safe-area-inset-top, 0px) 1.5rem 0; display: flex; justify-content: space-between; align-items: center; background: var(--black); color: var(--fg); border-bottom: 1px solid var(--line); }
+.logo { text-decoration: none; }
+.nav nav { display: flex; gap: 1.8rem; }
+.nav nav a { text-decoration: none; font-size: .85rem; color: var(--muted); transition: color .3s; }
+.nav nav a:hover { color: var(--fg); }
+@media (max-width: 600px) { .nav nav { display: none; } }
+/* Menú móvil: mismo lenguaje visual de la barra; solo aparece donde la navegación estaba oculta */
+.menu-toggle { display: none; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+.menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s, background .3s; }
+.menu-toggle .bars { position: relative; }
+.menu-toggle .bars::before, .menu-toggle .bars::after { content: ""; position: absolute; left: 0; }
+.menu-toggle .bars::before { top: -6px; }
+.menu-toggle .bars::after { top: 6px; }
+.menu-open .menu-toggle .bars { background: transparent; }
+.menu-open .menu-toggle .bars::before { transform: translateY(6px) rotate(45deg); }
+.menu-open .menu-toggle .bars::after { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 600px) {
+  .menu-toggle { display: inline-flex; }
+  .nav.menu-open nav { display: flex; flex-direction: column; gap: 1.1rem; position: absolute; top: 100%; left: 0; right: 0; padding: 1.2rem 1.5rem 1.8rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav.menu-open nav a { font-size: 1rem; color: var(--fg); }
+}
+/* Enlace "saltar al contenido": invisible hasta recibir foco con teclado */
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 30; padding: .6rem 1.1rem; border-radius: 980px; background: var(--btn-bg); color: var(--btn-fg); font: 500 .85rem var(--font); text-decoration: none; }
+.skip-link:focus { top: calc(.8rem + env(safe-area-inset-top, 0px)); }
+
+/* Botón de la barra (menú en móvil) */
+.nav-btn { display: inline-flex; align-items: center; gap: .5rem; font: 500 .8rem var(--font); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 980px; padding: .4rem .9rem; cursor: pointer; transition: background .3s, color .3s, transform .3s; }
+.nav-btn:hover { background: var(--fg); color: var(--bg); transform: scale(1.05); }
+body, section, footer, .card, input, select, textarea { transition: background-color .5s ease, color .5s ease, border-color .5s ease; }
+
+/* Icono de la marca (imagen en tinta negra con fondo transparente; se invierte a blanco sobre el fondo oscuro) */
+.logo { display: inline-flex; align-items: center; gap: .65rem; }
+.icon-card { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: center; margin-top: 1.2rem; }
+@media (min-width: 800px) { .icon-card { grid-template-columns: 1.5fr 1fr; } }
+.icon-card h3 { margin-bottom: 1.2rem; }
+.icon-art { width: 100%; max-width: 380px; aspect-ratio: 0.883; justify-self: center; }
+
+/* Fotos de las prendas (archivos en assets/img/). g = cuadrada para galería, h = ancha para el hero */
+.photo[class*="img-"] { background-size: cover; background-position: center; background-color: #1d1d1f; }
+.img-g2 { background-image: url(../img/product-jaime-garzon.jpg); }
+.img-g3 { background-image: url(../img/product-pato-corbata.jpg); }
+/* ========== 4. FOTOS (placeholders): el color viene de aquí ========== */
+.photo { border-radius: var(--r-card); position: relative; overflow: hidden; display: flex; align-items: flex-end; }
+.photo span { margin: 1.2rem; font-size: .8rem; font-weight: 500; color: #fff; background: rgba(13,13,13,.75); padding: .35rem .8rem; border-radius: 980px; }
+
+/* ========== 5. HERO ========== */
+.hero { background: var(--bg); color: var(--fg); text-align: center; padding: var(--nav-h) 0 0; }
+
+/* Banner principal con foto y botón */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.hero .hero-banner { justify-content: center; border-radius: 0; aspect-ratio: 16/9; }
+@media (min-width: 800px) { .hero .hero-banner { aspect-ratio: 1584/672; } }
+.hero-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-banner .btn { position: relative; z-index: 1; margin-bottom: clamp(1rem, 3vw, 2rem); }
+
+/* ========== 6. EL ARCHIVO ==========
+   "La historia detrás del drop": fondo translúcido (blanco al 6 %) sobre el fondo oscuro */
+#archivo {
+  --paper: #141210; --cream: #EFE7D6; --cream-muted: #B5AE9F; --accent: #E4575F; --hair: rgba(255,255,255,.12);
+  position: relative; isolation: isolate; padding-block: clamp(48px, 6vw, 72px);
+  background: rgba(255,255,255,.06); border-block: 1px solid var(--line);
+}
+/* Grano de papel/algodón: capa de ruido al 6 % sobre el fondo y sobre cada tarjeta (subir o bajar "opacity" para ajustar) */
+#archivo::before, #archivo .card::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+#archivo .card { position: relative; }
+#archivo > .wrap, #archivo .card > * { position: relative; z-index: 1; }
+
+/* Tipografía: la misma de toda la página (Inter para texto y etiquetas, fuente de títulos solo en el nombre de Jaime) */
+#archivo .ficha { display: block; margin-bottom: 1rem; font-size: .85rem; font-weight: 500; letter-spacing: .02em; color: var(--cream-muted); }
+#archivo .story .card h3 { color: var(--cream); }
+
+/* Tarjetas con las esquinas redondeadas del resto de la página y borde fino */
+#archivo .story { margin-top: 2rem; gap: 2.5rem; grid-template-columns: 1fr; }
+@media (min-width: 800px) { #archivo .story { grid-template-columns: 3fr 2fr; } }
+/* Los dos textos van sin recuadro: sin fondo, borde, relleno ni grano propio */
+#archivo .story .card { background: none; border: 0; border-radius: 0; padding: 0; }
+#archivo .story .card::before { display: none; }
+#archivo .card { background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r-card); padding: clamp(1.2rem, 3vw, 1.8rem); }
+#archivo .story .card p { color: var(--cream-muted); }
+/* Tarjeta de Jaime Garzón: texto a la izquierda y retrato recortado a ras de la esquina inferior derecha */
+#archivo .icon-card { margin-top: 1.2rem; gap: 1.5rem; grid-template-columns: 1fr; align-items: end; background: #0D0A09; border-color: rgba(255,255,255,.08); padding: clamp(1.4rem, 3.5vw, 2.4rem) 0 0 clamp(1.4rem, 3.5vw, 2.4rem); overflow: hidden; }
+@media (min-width: 800px) { #archivo .icon-card { grid-template-columns: 1.6fr 1fr; align-items: stretch; } }
+#archivo .icon-card > div:first-child { align-self: center; padding: 0 clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.4rem, 3.5vw, 2.4rem) 0; }
+#archivo .icon-card .eyebrow { color: var(--accent); }
+#archivo .icon-card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 1.2rem; color: var(--cream); }
+#archivo .icon-card .pull { margin: 0 0 1.2rem; max-width: 26ch; font-weight: 600; font-size: clamp(1.2rem, 2.4vw, 1.65rem); line-height: 1.25; letter-spacing: -.01em; color: var(--cream); }
+#archivo .icon-card p:not(.pull) { margin: 0 0 .7rem; max-width: 52ch; font-size: .88rem; line-height: 1.5; color: #CFC8B8; }
+#archivo .icon-art { width: 100%; max-width: 380px; aspect-ratio: 0.883; justify-self: end; align-self: end; background-position: bottom right; }
+
+/* ===== Móvil y tablet estrecha (< 800 px): tarjetas deslizables, cinta en movimiento y retrato animado ===== */
+#archivo .ticker, #archivo .story-dots { display: none; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (max-width: 799px) {
+  /* Cinta con el lema de la marca (decorativa) */
+  #archivo .ticker { display: block; overflow: hidden; margin: 1.8rem -1.5rem 0; padding: .75rem 0; border-block: 1px solid var(--hair); white-space: nowrap; }
+  #archivo .ticker-track { display: inline-flex; width: max-content; animation: ticker 26s linear infinite; }
+  #archivo .ticker span { padding-right: 1.6rem; font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-muted); }
+  #archivo .ticker span::after { content: "//"; padding-left: 1.6rem; color: var(--accent); }
+
+  /* Los dos textos pasan a ser tarjetas que se deslizan con el dedo (la siguiente asoma a la derecha) */
+  #archivo .story { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; margin: 1.6rem -1.5rem 0; padding: .5rem 1.5rem 1rem; scrollbar-width: none; counter-reset: slide; }
+  #archivo .story::-webkit-scrollbar { display: none; }
+  #archivo .story .card { flex: 0 0 82%; scroll-snap-align: start; overflow: hidden; min-height: 17rem; padding: 1.6rem 1.4rem; background: var(--paper); border: 1px solid var(--hair); border-radius: var(--r-card); counter-increment: slide; }
+  /* Número grande en contorno detrás del texto (01, 02) */
+  #archivo .story .card::before { content: "0" counter(slide); display: block; position: absolute; inset: auto; top: .5rem; right: 1.1rem; width: auto; height: auto; opacity: 1; background: none; font-family: var(--font-display); font-size: 4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(239,231,214,.28); }
+  #archivo .story-dots { display: flex; justify-content: center; }
+  #archivo .story-dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  #archivo .story-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: rgba(239,231,214,.35); transition: width .3s, background .3s; }
+  #archivo .story-dots button[aria-current="true"]::before { width: 22px; background: var(--cream); }
+
+  /* Tarjeta de Jaime: nombre más grande, resplandor amarillo detrás del retrato y entrada desde abajo */
+  #archivo .icon-card { margin-top: .6rem; padding: 1.7rem 0 0 1.4rem; background: radial-gradient(110% 60% at 88% 100%, rgba(242,217,92,.18), transparent 62%), #0D0A09; }
+  #archivo .icon-card > div:first-child { padding: 0 1.4rem 0 0; }
+  #archivo .icon-card h3 { font-size: clamp(2.1rem, 10.5vw, 3rem); }
+  #archivo .icon-art { max-width: 320px; margin-top: -.5rem; }
+  .js #archivo .icon-art { opacity: 0; transform: translateY(28px); transition: opacity .9s ease .25s, transform .9s cubic-bezier(.2,.8,.2,1) .25s; }
+  .js #archivo .icon-card.in .icon-art { opacity: 1; transform: none; }
+}
+/* Tarjeta de Jaime más corta: el retrato se recorta (cara y parte superior) en lugar de mostrarse entero */
+@media (max-width: 599px) {
+  #archivo .icon-art { width: calc(100% + 1.4rem); max-width: none; margin: .4rem 0 0 -1.4rem; aspect-ratio: 1.5; justify-self: stretch; background-size: cover; background-position: 30% top; }
+}
+/* Tablet estrecha: texto a la izquierda y retrato a la derecha, como en escritorio, para no apilar */
+@media (min-width: 600px) and (max-width: 799px) {
+  #archivo .icon-card { grid-template-columns: 1.4fr 1fr; align-items: stretch; }
+  #archivo .icon-art { max-width: 300px; margin: 0; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #archivo .ticker-track { animation: none; }
+  .js #archivo .icon-art { opacity: 1; transform: none; transition: none; }
+}
+.story { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 3rem; }
+@media (min-width: 800px) { .story { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(1.6rem, 4vw, 2.6rem); }
+.card p { color: var(--muted); margin: 0 0 1rem; }
+.alt .card { background: var(--bg); }
+
+/* ========== 8. MANIFIESTO ========== */
+.manifest { background: var(--bg); color: var(--fg); text-align: center; border-block: 1px solid var(--line); }
+.manifest h2 { max-width: 900px; margin-inline: auto; }
+.manifest p { color: var(--muted); max-width: 700px; margin: 0 auto 2.2rem; font-size: 1.15rem; }
+
+/* ========== 9. CARRUSEL (lo usa el lookbook) ========== */
+.carousel { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 0 1.5rem; margin-top: 2.5rem; scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+.arrows { display: flex; gap: .6rem; justify-content: flex-end; }
+.arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); font-size: 1.1rem; cursor: pointer; transition: background .3s, transform .3s; }
+.arrows button:hover { background: var(--fg); color: var(--bg); transform: scale(1.08); }
+
+/* ========== 10. CONTACTO ========== */
+.forms { display: grid; gap: 1.2rem; grid-template-columns: 1fr; margin-top: 3rem; }
+@media (min-width: 800px) { .forms { grid-template-columns: 1fr 1.3fr; } }
+label { display: block; font-size: .85rem; font-weight: 500; margin: 1rem 0 .35rem; }
+input, select, textarea { width: 100%; padding: .85rem 1rem; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--field-line); border-radius: 14px; transition: border-color .3s; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--fg); outline-offset: 2px; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--fg); }
+.card form .btn, .card > .btn { margin-top: 1.4rem; width: 100%; }
+.msg { margin-top: .9rem; font-size: .9rem; min-height: 1.4em; color: var(--muted); }
+
+/* ========== 11. FOOTER ========== */
+footer { background: var(--bg2); color: var(--muted); border-top: 1px solid var(--line); transition: background-color .5s ease, color .5s ease; padding: 5rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom, 0px)); text-align: center; }
+footer .slogan { color: var(--fg); margin-bottom: 2.5rem; }
+footer ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.8rem; }
+footer a { text-decoration: none; font-size: .9rem; transition: color .3s; }
+footer a:hover { color: var(--fg); }
+footer .social a { border: 1px solid var(--line); border-radius: 980px; padding: .45rem 1.1rem; }
+footer small { font-size: .8rem; }
+
+/* ========== 12. ANIMACIONES DE SCROLL ========== */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .product-card[open] { animation: none; }
+  .menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after { transition: none; }
+}
+
+/* ========== NUEVO DROP (cuadrícula de productos) ========== */
+.drops-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.drops-head h2 { margin: 0; }
+.drops-head .btn { padding: .65rem 1.4rem; font-size: .85rem; }
+.products { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.product { display: block; text-decoration: none; color: inherit; }
+.product .photo { aspect-ratio: 1; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.product:hover .photo { transform: scale(1.02); }
+.product .tag-new { position: absolute; top: 1rem; left: 1rem; font-size: .75rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; background: var(--bg); color: var(--fg); padding: .3rem .8rem; border-radius: 980px; }
+.product .info { padding: 1rem .25rem 0; }
+.product .name { display: block; font-size: .9rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.product .price { display: block; font-size: .9rem; color: var(--muted); margin-top: .15rem; }
+
+/* ========== TARJETA DE PRODUCTO (se abre al hacer clic en una prenda del drop) ==========
+   Reutiliza tokens existentes: --card, --line, --r-card, --r-btn, .photo, .btn */
+.product-card { width: min(920px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; margin: auto; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); color: var(--fg); overflow: auto; }
+.product-card::backdrop { background: rgba(0,0,0,.65); }
+.product-card[open] { animation: pdIn .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes pdIn { from { opacity: 0; transform: translateY(14px); } }
+html:has(dialog[open]) { overflow: hidden; }
+.pd-body { position: relative; display: grid; gap: 1.5rem; padding: clamp(1.2rem, 3vw, 2rem); }
+@media (min-width: 800px) { .pd-body { grid-template-columns: 1fr 1fr; align-items: center; gap: 2.5rem; } }
+.pd-photo { aspect-ratio: 1; }
+.pd-close { position: absolute; top: .8rem; right: .8rem; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background .3s, color .3s, transform .3s; }
+.pd-close:hover { background: var(--fg); color: var(--bg); transform: scale(1.08); }
+.pd-name { font-size: 1.1rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.pd-price { display: block; font-size: 1.1rem; color: var(--muted); margin-top: .3rem; }
+.sizes { border: 0; padding: 0; margin: 1.6rem 0 0; min-width: 0; }
+.sizes legend { padding: 0; margin-bottom: .6rem; font-size: .85rem; font-weight: 500; color: var(--muted); }
+.sizes .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.sizes label { position: relative; margin: 0; }
+.sizes label span { display: block; text-align: center; padding: .8rem 0; border: 1px solid var(--field-line); border-radius: var(--r-btn); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.sizes label span:hover { border-color: var(--fg); }
+.sizes input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.sizes input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 3px; }
+.pd-buy { display: flex; width: 100%; margin-top: 1.6rem; }
+
+/* Retrato de Jaime Garzón: sin recuadro */
+
+/* Icono de la marca Rodeo (junto al logo): tinta negra invertida a blanco sobre el fondo oscuro */
+.icon-rodeo { background: url(../img/icon-rodeo.png) center / contain no-repeat; display: block; }
+.icon-rodeo { filter: invert(1); }
+.logo-mark { width: 23px; height: 40px; }
+
+/* Imagen de Jaime Garzón (recorte con fondo transparente; sin filtros) */
+.img-jaime { background: url(../img/jaime-garzon.webp) center / contain no-repeat; display: block; }
+
+/* ========== LOOKBOOK (carrusel de imágenes) ==========
+   Reutiliza lo que ya existe: .drops-head (cabecera), .carousel (scroll con snap), .arrows (botones) y .photo (imagen).
+   Para añadir una foto: copia un <figure class="look"> dentro de #lookTrack (el contador y las flechas se ajustan solos). */
+.lookbook .drops-head { margin-bottom: 1rem; }
+.lookbook .carousel { margin-top: 0; }
+.carousel:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: var(--r-card); }
+.look { flex: 0 0 min(80%, 440px); scroll-snap-align: start; margin: 0; }
+.look .photo { aspect-ratio: 3/4; }
+.look .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.look figcaption { padding: 1rem .25rem 0; }
+.look .name { display: block; font-size: .9rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.look .meta { display: block; font-size: .9rem; color: var(--muted); margin-top: .15rem; }
+.look-nav { display: flex; align-items: center; gap: 1.2rem; }
+.look-count { font-size: .85rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.arrows button[aria-disabled="true"] { opacity: .35; cursor: default; pointer-events: none; }
+
+/* ========== TIPOGRAFÍA ==========
+   Títulos principales: Monument Extended (si está instalada; si no, Unbounded como respaldo similar).
+   Texto secundario: Inter. */
+h1, h2, .manifest h2, .icon-card h3, footer .slogan, .logo { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; line-height: 1.15; }
+h1 { font-size: clamp(2.1rem, 6.5vw, 4.6rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.9rem); }
+.manifest h2 { font-size: clamp(1.7rem, 4.6vw, 3.4rem); }
+.icon-card h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+footer .slogan { font-size: clamp(1.2rem, 3.2vw, 1.9rem); }
+.logo { font-weight: 500; letter-spacing: .12em; font-size: .95rem; }
